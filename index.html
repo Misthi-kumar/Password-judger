@@ -1,0 +1,72 @@
+<html>
+<head>
+<title>The Password judger</title>
+<script>
+
+function factorial(n) {    if (n <= 1) return 1;  return n * factorial(n - 1);
+}
+
+function roastPassword() {
+
+    var pw = document.getElementById("pwBox").value;  if (pw == "") { document.getElementById("roastPlace").innerHTML = "No input detected. Score: 0.";
+        return;
+    }
+
+    var lengthForMath = Math.min(pw.length, 12);
+    var rawScore = factorial(lengthForMath);
+
+    var hasNumber = /[0-9]/.test(pw);
+    var hasLetter = /[a-zA-Z]/.test(pw);
+    var hasSymbol = /[^a-zA-Z0-9]/.test(pw);
+
+    if (hasNumber) rawScore = rawScore * 2;
+    if (hasSymbol) rawScore = rawScore * 3;
+    if (!hasLetter) rawScore = rawScore / 2;
+
+    var finalScore = Math.round(rawScore / 1000);
+
+    var recommendation = "";
+
+    if (finalScore < 5) {
+        recommendation = "Verdict: add length and complexity.";
+    }
+    else if (finalScore < 500) {
+        recommendation = "Verdict: acceptable, but improvable.";
+    }
+    else {
+        recommendation = "Verdict: sufficient.";
+    }
+
+    document.getElementById("roastPlace").innerHTML = "Score: " + finalScore + ". " + recommendation;
+}
+
+</script>
+</head>
+
+<body>
+
+<center>
+
+<h1>P-A-S-S-W-O-R-D---C-H-E-C-K-E-R</h1>
+
+<p>Enter a password below and click the button. Be warned: this tool is not designed to be encouraging.</p>
+
+<hr>
+
+<p>Enter Password:</p>
+<input type="text" id="pwBox">
+
+<button onclick="roastPassword()">CHECK MY PASSWORD</button>
+
+<hr>
+
+<p id="roastPlace">(Awaiting your input.)</p>
+
+</center>
+
+<script>
+console.log("Password loaded and ready to judge.");
+</script>
+
+</body>
+</html>
